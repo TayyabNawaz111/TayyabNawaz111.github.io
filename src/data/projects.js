@@ -34,6 +34,7 @@ const projects = [
     title: "EquiLife",
     live: "",
     github: "https://github.com/Usama-Rasheed1/EquiLife-FYP",
+    note: "Final year project, built as a team",
     subtitle: "Wellness tracking app",
     featured: true,
     description:

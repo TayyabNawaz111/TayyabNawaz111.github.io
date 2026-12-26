@@ -133,7 +133,7 @@ function Links({ project, onOpen }) {
       )}
       {note && (
         <p className="inline-flex items-center gap-2 text-muted">
-          <Lock size={16} aria-hidden="true" /> {note}
+          {/private/i.test(note) && <Lock size={16} aria-hidden="true" />} {note}
         </p>
       )}
     </div>
