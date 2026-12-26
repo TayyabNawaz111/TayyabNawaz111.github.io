@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Clears the sticky header, which has two rows on phones. */
+    scroll-padding-top: 6.5rem;
+    color-scheme: dark;
+    @apply bg-ground;
+  }
+
+  @screen md {
+    html {
+      scroll-padding-top: 4.5rem;
+    }
+  }
+
+  body {
+    @apply min-h-screen bg-ground font-body text-[17px] leading-relaxed text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-balance;
+  }
+
+  ::selection {
+    @apply bg-apricot text-ground;
+  }
+
+  :focus-visible {
+    @apply rounded outline outline-2 outline-offset-4 outline-apricot;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .section-pad {
+    @apply py-16 sm:py-20;
+  }
+
+  .section-title {
+    @apply text-3xl font-semibold tracking-tight sm:text-4xl;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-lg bg-apricot px-5 py-3 font-semibold leading-none text-ground transition-colors hover:bg-apricotDeep;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-lg border border-line px-5 py-3 font-semibold leading-none text-ink transition-colors hover:border-apricot hover:text-apricot;
+  }
+
+  .link {
+    @apply underline decoration-apricot/60 decoration-2 underline-offset-4 transition-colors hover:text-apricot;
+  }
+
+  .points {
+    @apply list-disc space-y-1.5 pl-5 marker:text-apricot;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
